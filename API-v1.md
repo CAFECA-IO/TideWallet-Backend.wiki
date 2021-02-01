@@ -1,39 +1,31 @@
-# API v1
-1. [List Supported Blockchains](#List-Supported-Blockchains)
-2. [Get Blockchains Detail](#Get-Blockchains-Detail)
-3. [List Supported Currencies](#List-Supported-Currencies)
-4. [Get Currency Detail](#Get-Currency-Detail)
-5. [List Supported Tokens](#List-Supported-Tokens)
-6. [Get Token Detail](#Get-Token-Detail)
-7. [Wallet Register](#Wallet-Register)
-8. [Get Receive Address](#Get-Receive-Address)
-9. [Get Change Address](#Get-Change-Address)
-10. [Get Wallet Detail](#Get-Wallet-Detail)
-11. [List Transactions](#List-Transactions)
-12. [List Unconfirmed Transactions](#List-Unconfirmed-Transactions)
-13. [Get Transaction Detail](#Get-Transaction-Detail)
-14. [List Unspent Transaction Outputs](#List-Unspent-Transaction-Outputs)
-15. [Get Fee](#Get-Fee)
-16. [Get Gas Limit](#Get-Gas-Limit)
-17. [Get Nonce](#Get-Nonce)
-18. [Verify Transaction](#Verify-Transaction)
-19. [Publish Transaction](#Publish-Transaction)
+## API List
 
-## Request Format
-- HEADERS:
-```json
-```
+1. [List Supported Blockchains](#1-list-supported-blockchains)
+2. [Get Blockchains Detail](#2-get-blockchains-detail)
+3. [List Supported Currencies](#3-list-supported-currencies)
+4. [Get Currency Detail](#4-get-currency-detail)
+5. [List Supported Tokens](#5-list-supported-tokens)
+6. [Get Token Detail](#6-get-token-detail)
+7. [User Register](#7-user-register)
+8. [Token Login](#8-token-login)
+9. [Token Verify](#9-token-verify)
+10. [Token Renew](#10-token-renew)
+11. [Account Token Regist](#11-account-token-regist)
+12. [Get Account List](#12-get-account-list)
+13. [Get Account Detail](#13-get-account-detail)
+14. [Get Receive Addres](#14-get-receive-addres)
+15. [Get Change Address](#15-get-change-address)
+16. [List Transactions](#16-list-transactions)
+17. [Get Transaction Detail](#17-get-transaction-detail)
+18. [List Unspent Transaction Outputs](#18-list-unspent-transaction-outputs)
+19. [Get Fee](#19-get-fee)
+20. [Get Gas Limit](#20-get-gas-limit)
+21. [Get Nonce](#21-get-nonce)
+22. [Verify Transaction](#22-verify-transaction)
+23. [Publish Transaction](#23-publish-transaction)
 
-- BODY
-```json
-```
+### 統一 Response 格式
 
-## Response Format
-- HEADERS:
-```json
-```
-
-- BODY
 ```json
 {
   "powerby": "TideWallet API v1.0.0",
@@ -44,14 +36,38 @@
 }
 ```
 
-## Basic
-### List Supported Blockchains
-- PATH: /api/v1/blockchain
-- BODY:
-```json
+### 1. List Supported Blockchains
+
+```
+PATH: GET /api/v1/blockchain
+```
+
+> coin type - https://github.com/satoshilabs/slips/blob/master/slip-0044.md
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
 (empty)
 ```
-- RESPONSE:
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
 ```json
 {
   "powerby": "TideWallet API v1.0.0",
@@ -98,12 +114,36 @@
 }
 ```
 
-### Get Blockchain Detail
-- PATH: /api/v1/blockchain
-- BODY:
-```json
+### 2. Get Blockchain Detail
+
 ```
-- RESPONSE:
+PATH: GET /api/v1/blockchain/{blockchain_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
 ```json
 {
   "powerby": "TideWallet API v1.0.0",
@@ -111,21 +151,53 @@
   "code": "00000000",
   "message": "Get Blockchain Detail",
   "payload": {
-    "blockchain_id"
+    "blockchain_id": "80000000",
+    "name": "Bitcoin",
+    "coin_type": 0,
+    "network_id": 0,
+    "publish": true,
+    "description": "....."
   }
 }
 ```
 
-### List Supported Tokens
-- PATH: /api/v1/blockchain/{blockchain_id}/token
+#### Error Code:
 
-### List Supported Currencies
-- PATH: /api/v1/currency
-- BODY:
-```json
+- 04000000 blockchain_id Not Found
+
+
+### 3. List Supported Currencies
+
+```
+PATH: GET /api/v1/currency
+```
+
+> 法幣小數點參考 ISO 4217 Standard
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
 (empty)
 ```
-- RESPONSE:
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
 ```json
 {
   "powerby": "TideWallet API v1.0.0",
@@ -134,8 +206,1155 @@
   "message": "List Supported Currencies",
   "payload": [
     {
-      "currency_id": 
+      "currency_id": "5b1ea92e584bf50020130615",
+      "name": "US Dollar",
+      "symbol": "USD",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 2,
+      "exchange_rate": "1"
+    },
+    {
+      "currency_id": "5b1ea92e584bf50020130613",
+      "name": "Yuan Renminbi",
+      "symbol": "CNY",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 2,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b1ea92e584bf50020130ced",
+      "name": "New Taiwan Dollar",
+      "symbol": "TWD",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 2,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b1ea92e584bf500201307c3",
+      "name": "Hong Kong Dollar",
+      "symbol": "HKD",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 2,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b1ea92e584bf5002013061b",
+      "name": "Yen",
+      "symbol": "JPY",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 0,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b1ea92e584bf5002013061a",
+      "name": "Euro",
+      "symbol": "EUR",
+      "type": 0,
+      "description": ".....",
+      "publish": true,
+      "decimals": 2,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b1ea92e584bf50020130612",
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "type": 1,
+      "description": ".....",
+      "publish": true,
+      "decimals": 8,
+      "exchange_rate": "0.28"
+    },
+    {
+      "currency_id": "5b755dacd5dd99000b3d92b2",
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "type": 1,
+      "description": ".....",
+      "publish": true,
+      "decimals": 18,
+      "exchange_rate": "0.28"
     }
   ]
 }
 ```
+
+### 4. Get Currency Detail
+
+```
+PATH: GET /api/v1/currency/{currency_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Currency Detail",
+  "payload": {
+    "currency_id": "5b755dacd5dd99000b3d92b2",
+    "name": "Ethereum",
+    "symbol": "ETH",
+    "type": 1,
+    "description": ".....",
+    "publish": true,
+    "decimals": 18,
+    "exchange_rate": "0.28"
+  }
+}
+```
+
+#### Error Code:
+
+- 04000001 currency_id Not Found
+
+### 5. List Supported Tokens
+
+```
+PATH: GET /api/v1/blockchain/{blockchain_id}/token
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "List Supported Tokens",
+  "payload": [
+    {
+      "token_id": "5b1ea92e584bf50020130617",
+      "blockchain_id": "80000060",
+      "name": "Tether",
+      "symbol": "USDT",
+      "type": 2,
+      "publish": true,
+      "decimals": 2,
+      "total_supply": "26,310,299,179", 
+      "contract": "0x123456789..."
+    },
+    {
+      "token_id": "5b1ea92e584bf50020130685",
+      "blockchain_id": "80000060",
+      "name": "Chainlink",
+      "symbol": "LINK",
+      "type": 2,
+      "publish": true,
+      "decimals": 2,
+      "total_supply": "1,000,000,000", 
+      "contract": "0x123456789..."
+    },
+    {
+      "token_id": "5b1ea92e584bf50020130b28",
+      "blockchain_id": "80000060",
+      "name": "Dai",
+      "symbol": "DAI",
+      "type": 2,
+      "publish": true,
+      "decimals": 2,
+      "total_supply": "1,619,686,135",
+      "contract": "0x123456789..."
+    },
+    {
+      "token_id": "5c0009411e24e600214f0eb1",
+      "blockchain_id": "80000060",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "type": 2,
+      "publish": true,
+      "decimals": 2,
+      "total_supply": "5,767,712,364",
+      "contract": "0x123456789..."
+    },
+    {
+      "token_id": "5c00093e1e24e600214f0837",
+      "blockchain_id": "80000060",
+      "name": "Wrapped Bitcoin",
+      "symbol": "WBTC",
+      "type": 2,
+      "publish": true,
+      "decimals": 2,
+      "total_supply": "115,721",
+      "contract": "0x123456789..."
+    },
+    ...
+}
+```
+
+#### Error Code:
+
+- 04000000 blockchain_id Not Found
+- 04000002 blockchain_id Has Not Token
+
+### 6. Get Token Detail
+
+```
+PATH: GET /api/v1/blockchain/{blockchain_id}/token/{token_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Token Detail",
+  "payload": {
+    "token_id": "5b1ea92e584bf50020130617",
+    "blockchain_id": "80000060",
+    "name": "Tether",
+    "symbol": "USDT",
+    "type": 1,
+    "description": ".....",
+    "publish": true,
+    "decimals": 2,
+    "total_supply": "26,310,299,179", 
+    "exchange_rate": "1",
+    "contract": "0x123456789..."
+  }
+}
+```
+
+#### Error Code:
+
+- 04000000 blockchain_id Not Found
+- 04000002 token_id Not Found
+- 01000002 blockchain_id Has Not Token
+
+### 7. User Regist
+
+```
+PATH: POST /api/v1/user
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+    "wallet_name": "測試錢包",
+    "extend_public_key": "xxxxxxxxxxxxx...xxxxx",
+    "install_id": "xxxxxxxxxxxxx...xxxxx",
+    "app_uuid": "xxxxxxxxxxxxx...xxxxx"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "User Regist",
+  "payload": {
+    "token": "xxxxx...xx",
+    "tokenSecret": "xxxxx...xx",
+    "user_id": "xxxxx...xx",
+  }
+}
+```
+
+#### Error Code:
+
+- 02000000 user occupation
+
+
+### Token Login
+
+```
+PATH: POST /api/v1/token
+```
+
+#### Request Format
+
+> app 使用 extend_public_key PATH: `m/44'/0'/0'/0/3324` 對 `login` 字串做簽名後的簽章
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "signature": "xxxxxx....xxxxxxxxx"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Token Renew",
+  "payload": {
+    "token": "xxxxx...xx",
+    "tokenSecret": "xxxxx...xx",
+  }
+}
+```
+
+#### Error Code:
+
+- 03000000 invalid token
+- 03000001 expired token
+
+### 8. Token Verify
+
+```
+PATH: GET /api/v1/verify?token={token}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Token Renew",
+  "payload": {
+    "user_id": "xxxxxxxxxxxxx...xxxxx",
+    "wallet_name": "測試錢包"
+  }
+}
+```
+
+#### Error Code:
+
+- 03000000 invalid token
+- 03000001 expired token
+
+### 9. Token Renew
+
+```
+PATH: POST /api/v1/renew
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "token": "xxxxx...xx",
+  "tokenSecret": "xxxxx...xx",
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Token Renew",
+  "payload": {
+    "user_id": "xxxxxxxxxxxxx...xxxxx",
+    "token": "xxxxx...xx",
+    "tokenSecret": "xxxxx...xx",
+  }
+}
+```
+
+#### Error Code:
+
+- 03000001 expired token
+- 03000002 invalid token secret
+
+### 11. Account Token Regist
+
+```
+PATH: POST /api/v1/wallet/blockchain/{blockchain_id}/token/{currency_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```json
+{
+  "contract": "0x123456789.......", // (OPTION，當用戶想新增的 token 不在 `List Supported Tokens` 中時)
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Account Token Regist",
+  "payload": {
+    "token_account_id": "xxxxxxxxxxxxx...xxxxx"
+  }
+}
+```
+
+#### Error Code:
+
+- 01000003 blockchain_id has not currency_id
+
+### 12. Get Account List
+
+```
+PATH: GET /api/v1/accounts
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Account List",
+  "payload": [
+    {
+      "acount_id": "xxxxxxxx",
+      "blockchain_id": "80000000",
+      "currency_id": "5b1ea92e584bf50020130615",
+      "balance": "1000",
+    },
+    {
+      "acount_id": "xxxxxxxx",
+      "blockchain_id": "80000000",
+      "currency_id": "5b1ea92e584bf50020130615",
+      "balance": "1000",
+    },
+    {
+      "acount_id": "xxxxxxxx",
+      "blockchain_id": "80000000",
+      "currency_id": "5b1ea92e584bf50020130615",
+      "balance": "1000",
+    },
+  ]
+}
+```
+
+### 13. Get Account Detail
+
+```
+PATH: GET /api/v1/account/{currency_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Account Detail",
+  "payload": [
+    {
+      "blockchain_id": "80000000",
+      "currency_id": "5b1ea92e584bf50020130615",
+      "purpose": 44,
+      "account_index": "0",
+      "curve_type": 0,
+      "number_of_external_key": 0,
+      "number_of_internal_key": 0,
+      "balance": "1000",
+      "tokens": [
+        {
+          "token_id": "5c0009411e24e600214f0eb1",
+          "blockchain_id": "80000060",
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "type": 2,
+          "publish": true,
+          "decimals": 2,
+          "total_supply": "5,767,712,364", 
+          "contract": "0x123456789...",
+          "balance": "1000"
+        },
+        {
+          "token_id": "5b1ea92e584bf50020130b28",
+          "blockchain_id": "80000060",
+          "name": "Dai",
+          "symbol": "DAI",
+          "type": 2,
+          "publish": true,
+          "decimals": 2,
+          "total_supply": "1,619,686,135", 
+          "contract": "0x123456789...",
+          "balance": "1000"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Error Code:
+
+- 04000002 account_id Not Found
+
+### 14. Get Receive Address
+
+```
+PATH: GET /api/v1/address/{account_id or token_account_id}/receive
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Receive Address",
+  "payload": {
+    "address": "xxxxxxxxxxxxx...xxxxx",
+    "key_index": 0
+  }
+}
+```
+
+### 15. Get Change Address
+
+```
+PATH: GET /api/v1/address/{account_id or token_account_id}/change
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Change Address",
+  "payload": {
+    "address": "xxxxxxxxxxxxx...xxxxx",
+    "change_index": 0
+  }
+}
+```
+
+### 16. List Transactions
+
+```
+PATH: GET /api/v1/txs/{account_id or token_account_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "List Transactions",
+  "payload": [
+    {
+      "status": "success",
+      "amount": "0.00003650",
+      "symbol": "BTC",  // "unit"
+      "direction": "send",
+      "confirmations": 8,
+      "timestamp": 1577122889,
+      "source_addresses": ["xxxxxxxxxxxxx...xxxxx"],
+      "destination_addresses": ["xxxxxxxxxxxxx...xxxxx"],
+      "fee": "0.00035006946653",
+    },
+    ...
+  ]
+}
+```
+
+### 17. Get Transaction Detail（暫時保留，與 list 資料重複性太高）
+
+```
+PATH: GET /api/v1/tx/{txid}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Transaction Detail",
+  "payload": {
+    "status": "success",
+    "confirmations": 8,
+    "amount": "0.00003650",
+    "blockchain_id": "80000000",
+    "symbol": "BTC",
+    "direction": "send",
+    "timestamp": 1577122889,
+    "source_addresses": "xxxxxxxxxxxxx...xxxxx",
+    "destination_addresses": "xxxxxxxxxxxxx...xxxxx",
+    "fee": "0.00035006946653"
+  }
+}
+```
+
+### 18. List Unspent Transaction Outputs
+
+
+```
+PATH: GET /api/v1/txs/uxto/{account_id or token_account_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "List Unspent Transaction Outputs",
+  "payload": [
+    {
+      "txid": "xxxxxxxxxxxxx...xxxxx",
+      "vout": 0,
+      "type:": "legacy",
+      "amount": "0.00003650",
+      "script": "xxxxxxxxxxxxx...xxxxx",
+      "timestamp": 1577122889,
+    },
+    {
+      "txid": "xxxxxxxxxxxxx...xxxxx",
+      "vout": 0,
+      "type:": "legacy",
+      "amount": "0.00003650",
+      "script": "xxxxxxxxxxxxx...xxxxx",
+      "timestamp": 1577122889,
+    }
+  ]
+}
+```
+
+### 19. Get Fee
+
+```
+PATH: GET /api/v1/blockchain/{blockchain_id}/fee
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Fee",
+  "payload": {
+      "slow": 100,
+      "standard": 100,
+      "fast": 100,
+  }
+}
+```
+
+### Get Gas Limit
+
+```
+PATH: GET /api/v1/blockchain/{blockchain_id}/gas-limit
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```json
+{
+  "hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff2d03a58605204d696e656420627920416e74506f6f6c20757361311f10b53620558903d80272a70c0000724c0600ffffffff010f9e5096000000001976a9142ef12bd2ac1416406d0e132e5bc8d0b02df3861b88ac00000000"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Fee",
+  "payload": {
+    "gasLimit": "fee"
+  }
+}
+```
+
+### Get Nonce
+
+```
+PATH: GET /api/v1/blockchain/{blockchain_id}/nonce
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Nonce",
+  "payload": {
+    "nonce": "20"
+  }
+}
+```
+
+~~### Verify Transaction~~
+
+```
+PATH: POST /api/v1/blockchain/{blockchain_id}/verify-tx
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```json
+{
+  "hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff2d03a58605204d696e656420627920416e74506f6f6c20757361311f10b53620558903d80272a70c0000724c0600ffffffff010f9e5096000000001976a9142ef12bd2ac1416406d0e132e5bc8d0b02df3861b88ac00000000"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Verify Transaction",
+  "payload": {}
+}
+```
+
+### Publish Transaction
+
+```
+PATH: GET /api/v1/push-tx/{account_id or token_account_id}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```json
+{
+  "hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff2d03a58605204d696e656420627920416e74506f6f6c20757361311f10b53620558903d80272a70c0000724c0600ffffffff010f9e5096000000001976a9142ef12bd2ac1416406d0e132e5bc8d0b02df3861b88ac00000000"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Publish Transaction",
+  "payload": {}
+}
+```
+
+
