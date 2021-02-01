@@ -210,7 +210,6 @@ BODY:
       "name": "US Dollar",
       "symbol": "USD",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 2,
       "exchange_rate": "1"
@@ -220,7 +219,6 @@ BODY:
       "name": "Yuan Renminbi",
       "symbol": "CNY",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 2,
       "exchange_rate": "0.28"
@@ -230,7 +228,6 @@ BODY:
       "name": "New Taiwan Dollar",
       "symbol": "TWD",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 2,
       "exchange_rate": "0.28"
@@ -240,7 +237,6 @@ BODY:
       "name": "Hong Kong Dollar",
       "symbol": "HKD",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 2,
       "exchange_rate": "0.28"
@@ -250,7 +246,6 @@ BODY:
       "name": "Yen",
       "symbol": "JPY",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 0,
       "exchange_rate": "0.28"
@@ -260,7 +255,6 @@ BODY:
       "name": "Euro",
       "symbol": "EUR",
       "type": 0,
-      "description": ".....",
       "publish": true,
       "decimals": 2,
       "exchange_rate": "0.28"
@@ -270,7 +264,6 @@ BODY:
       "name": "Bitcoin",
       "symbol": "BTC",
       "type": 1,
-      "description": ".....",
       "publish": true,
       "decimals": 8,
       "exchange_rate": "0.28"
@@ -280,7 +273,6 @@ BODY:
       "name": "Ethereum",
       "symbol": "ETH",
       "type": 1,
-      "description": ".....",
       "publish": true,
       "decimals": 18,
       "exchange_rate": "0.28"
