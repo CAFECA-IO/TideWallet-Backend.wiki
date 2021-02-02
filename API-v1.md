@@ -599,7 +599,7 @@ BODY:
 - 03000000 invalid token
 - 03000001 expired token
 
-### 8. Token Verify
+### 9. Token Verify
 
 ```
 PATH: GET /api/v1/verify?token={token}
@@ -647,7 +647,7 @@ BODY:
 - 03000000 invalid token
 - 03000001 expired token
 
-### 9. Token Renew
+### 10. Token Renew
 
 ```
 PATH: POST /api/v1/renew
