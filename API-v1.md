@@ -634,7 +634,7 @@ BODY:
   "powerby": "TideWallet API v1.0.0",
   "success": true,
   "code": "00000000",
-  "message": "Token Renew",
+  "message": "Token Verify",
   "payload": {
     "user_id": "xxxxxxxxxxxxx...xxxxx",
     "wallet_name": "測試錢包"
