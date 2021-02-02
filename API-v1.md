@@ -596,8 +596,8 @@ BODY:
 
 #### Error Code:
 
-- 03000000 invalid token
-- 03000001 expired token
+- 03000000 invalid access token
+- 03000001 expired access token
 
 ### 9. Token Verify
 
@@ -644,8 +644,8 @@ BODY:
 
 #### Error Code:
 
-- 03000000 invalid token
-- 03000001 expired token
+- 03000000 invalid access token
+- 03000001 expired access token
 
 ### 10. Token Renew
 
@@ -696,8 +696,8 @@ BODY:
 
 #### Error Code:
 
-- 03000001 expired token
-- 03000002 invalid token secret
+- 03000001 expired access token
+- 03000002 invalid access token secret
 
 ### 11. Account Token Regist
 
