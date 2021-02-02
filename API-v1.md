@@ -1146,7 +1146,7 @@ PATH: GET /api/v1/blockchain/{blockchain_id}/fee
 HEADERS:
 
 ```
-token: {token}
+(none)
 ```
 
 BODY:
@@ -1190,7 +1190,7 @@ PATH: GET /api/v1/blockchain/{blockchain_id}/gas-limit
 HEADERS:
 
 ```
-token: {token}
+(none)
 ```
 
 BODY:
@@ -1234,7 +1234,7 @@ PATH: GET /api/v1/blockchain/{blockchain_id}/nonce
 HEADERS:
 
 ```
-token: {token}
+(none)
 ```
 
 BODY:
