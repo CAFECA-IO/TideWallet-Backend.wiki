@@ -602,7 +602,7 @@ BODY:
 ### 9. Token Verify
 
 ```
-PATH: GET /api/v1/verify?token={token}
+PATH: GET /api/v1/token/verify?token={token}
 ```
 
 #### Request Format
@@ -650,7 +650,7 @@ BODY:
 ### 10. Token Renew
 
 ```
-PATH: POST /api/v1/renew
+PATH: POST /api/v1/token/renew
 ```
 
 #### Request Format
@@ -750,7 +750,7 @@ BODY:
 ### 12. Get Account List
 
 ```
-PATH: GET /api/v1/accounts
+PATH: GET /api/v1/wallet/accounts
 ```
 
 #### Request Format
@@ -809,7 +809,7 @@ BODY:
 ### 13. Get Account Detail
 
 ```
-PATH: GET /api/v1/account/{currency_id}
+PATH: GET /api/v1/wallet/account/{currency_id}
 ```
 
 #### Request Format
@@ -890,7 +890,7 @@ BODY:
 ### 14. Get Receive Address
 
 ```
-PATH: GET /api/v1/address/{account_id or token_account_id}/receive
+PATH: GET /api/v1/wallet/account/address/{account_id or token_account_id}/receive
 ```
 
 #### Request Format
@@ -933,7 +933,7 @@ BODY:
 ### 15. Get Change Address
 
 ```
-PATH: GET /api/v1/address/{account_id or token_account_id}/change
+PATH: GET /api/v1/wallet/account/address/{account_id or token_account_id}/change
 ```
 
 #### Request Format
@@ -976,7 +976,7 @@ BODY:
 ### 16. List Transactions
 
 ```
-PATH: GET /api/v1/txs/{account_id or token_account_id}
+PATH: GET /api/v1/wallet/account/txs/{account_id or token_account_id}
 ```
 
 #### Request Format
@@ -1029,7 +1029,7 @@ BODY:
 ### 17. Get Transaction Detail（暫時保留，與 list 資料重複性太高）
 
 ```
-PATH: GET /api/v1/tx/{txid}
+PATH: GET /api/v1/wallet/account/tx/{txid}
 ```
 
 #### Request Format
@@ -1081,7 +1081,7 @@ BODY:
 
 
 ```
-PATH: GET /api/v1/txs/uxto/{account_id or token_account_id}
+PATH: GET /api/v1/wallet/account/txs/uxto/{account_id or token_account_id}
 ```
 
 #### Request Format
@@ -1179,7 +1179,7 @@ BODY:
 }
 ```
 
-### Get Gas Limit
+### 20. Get Gas Limit
 
 ```
 PATH: GET /api/v1/blockchain/{blockchain_id}/gas-limit
@@ -1223,7 +1223,7 @@ BODY:
 }
 ```
 
-### Get Nonce
+### 21. Get Nonce
 
 ```
 PATH: GET /api/v1/blockchain/{blockchain_id}/nonce
@@ -1265,52 +1265,10 @@ BODY:
 }
 ```
 
-~~### Verify Transaction~~
+### 22. Publish Transaction
 
 ```
-PATH: POST /api/v1/blockchain/{blockchain_id}/verify-tx
-```
-
-#### Request Format
-
-HEADERS:
-
-```
-token: {token}
-```
-
-BODY:
-
-```json
-{
-  "hex": "01000000010000000000000000000000000000000000000000000000000000000000000000ffffffff2d03a58605204d696e656420627920416e74506f6f6c20757361311f10b53620558903d80272a70c0000724c0600ffffffff010f9e5096000000001976a9142ef12bd2ac1416406d0e132e5bc8d0b02df3861b88ac00000000"
-}
-```
-
-#### Response Format
-
-HEADERS:
-
-```
-(none)
-```
-
-BODY:
-
-```json
-{
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Verify Transaction",
-  "payload": {}
-}
-```
-
-### Publish Transaction
-
-```
-PATH: GET /api/v1/push-tx/{account_id or token_account_id}
+PATH: GET /api/v1/blockchain/:blockchain_id/push-tx/{account_id or token_account_id}
 ```
 
 #### Request Format
@@ -1348,5 +1306,9 @@ BODY:
   "payload": {}
 }
 ```
+
+#### Error Code:
+
+- 04000003 hex is require
 
 
