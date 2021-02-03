@@ -21,8 +21,7 @@
 19. [Get Fee](#19-get-fee)
 20. [Get Gas Limit](#20-get-gas-limit)
 21. [Get Nonce](#21-get-nonce)
-22. [Verify Transaction](#22-verify-transaction)
-23. [Publish Transaction](#23-publish-transaction)
+22. [Publish Transaction](#22-publish-transaction)
 
 ### 統一 Response 格式
 
@@ -212,7 +211,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 2,
-      "exchange_rate": "1"
+      "exchange_rate": "1",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf50020130613",
@@ -221,7 +221,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 2,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf50020130ced",
@@ -230,7 +231,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 2,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf500201307c3",
@@ -239,7 +241,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 2,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf5002013061b",
@@ -248,7 +251,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 0,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf5002013061a",
@@ -257,7 +261,8 @@ BODY:
       "type": 0,
       "publish": true,
       "decimals": 2,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": ""
     },
     {
       "currency_id": "5b1ea92e584bf50020130612",
@@ -266,7 +271,8 @@ BODY:
       "type": 1,
       "publish": true,
       "decimals": 8,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": "xxxxxxxxxxxxxxx"
     },
     {
       "currency_id": "5b755dacd5dd99000b3d92b2",
@@ -275,7 +281,8 @@ BODY:
       "type": 1,
       "publish": true,
       "decimals": 18,
-      "exchange_rate": "0.28"
+      "exchange_rate": "0.28",
+      "icon": "xxxxxxxxxxxxxxxx"
     }
   ]
 }
@@ -325,7 +332,8 @@ BODY:
     "description": ".....",
     "publish": true,
     "decimals": 18,
-    "exchange_rate": "0.28"
+    "exchange_rate": "0.28",
+    "icon": "xxxxxxxxxxxxx"
   }
 }
 ```
@@ -380,7 +388,8 @@ BODY:
       "publish": true,
       "decimals": 2,
       "total_supply": "26,310,299,179", 
-      "contract": "0x123456789..."
+      "contract": "0x123456789...",
+      "icon": "xxxxxxxxxxxxxxxx"
     },
     {
       "token_id": "5b1ea92e584bf50020130685",
@@ -391,7 +400,8 @@ BODY:
       "publish": true,
       "decimals": 2,
       "total_supply": "1,000,000,000", 
-      "contract": "0x123456789..."
+      "contract": "0x123456789...",
+      "icon": "xxxxxxxxxxxxxxxx"
     },
     {
       "token_id": "5b1ea92e584bf50020130b28",
@@ -402,7 +412,8 @@ BODY:
       "publish": true,
       "decimals": 2,
       "total_supply": "1,619,686,135",
-      "contract": "0x123456789..."
+      "contract": "0x123456789...",
+      "icon": "xxxxxxxxxxxxxxxx"
     },
     {
       "token_id": "5c0009411e24e600214f0eb1",
@@ -413,7 +424,8 @@ BODY:
       "publish": true,
       "decimals": 2,
       "total_supply": "5,767,712,364",
-      "contract": "0x123456789..."
+      "contract": "0x123456789...",
+      "icon": "xxxxxxxxxxxxxxxx"
     },
     {
       "token_id": "5c00093e1e24e600214f0837",
@@ -424,9 +436,11 @@ BODY:
       "publish": true,
       "decimals": 2,
       "total_supply": "115,721",
-      "contract": "0x123456789..."
+      "contract": "0x123456789...",
+      "icon": "xxxxxxxxxxxxxxxx"
     },
     ...
+  ]
 }
 ```
 
@@ -482,7 +496,8 @@ BODY:
     "decimals": 2,
     "total_supply": "26,310,299,179", 
     "exchange_rate": "1",
-    "contract": "0x123456789..."
+    "contract": "0x123456789...",
+    "icon": "xxxxxxxxxxxxxxxx"
   }
 }
 ```
@@ -547,7 +562,7 @@ BODY:
 - 02000000 user occupation
 
 
-### Token Login
+### 8. Token Login
 
 ```
 PATH: POST /api/v1/token
@@ -1182,7 +1197,7 @@ BODY:
 ### 20. Get Gas Limit
 
 ```
-PATH: GET /api/v1/blockchain/{blockchain_id}/gas-limit
+PATH: POST /api/v1/blockchain/{blockchain_id}/gas-limit
 ```
 
 #### Request Format
