@@ -1132,6 +1132,7 @@ BODY:
   "payload": [
     {
       "txid": "xxxxxxxxxxxxx...xxxxx",
+      "UTXO_id": "xxxxxxxxxxxxx...xxxxx",
       "vout": 0,
       "type:": "legacy",
       "amount": "0.00003650",
@@ -1142,6 +1143,7 @@ BODY:
     },
     {
       "txid": "xxxxxxxxxxxxx...xxxxx",
+      "UTXO_id": "xxxxxxxxxxxxx...xxxxx",
       "vout": 0,
       "type:": "legacy",
       "amount": "0.00003650",
