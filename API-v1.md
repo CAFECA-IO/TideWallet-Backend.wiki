@@ -804,18 +804,21 @@ BODY:
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
+      "coin_type": 0,
     },
     {
       "acount_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
+      "coin_type": 0,
     },
     {
       "acount_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
+      "coin_type": 0,
     },
   ]
 }
