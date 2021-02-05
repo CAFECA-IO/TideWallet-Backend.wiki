@@ -804,21 +804,19 @@ BODY:
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
-      "coin_type": 0,
+      "AccessTokenRenew"
     },
     {
       "acount_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
-      "coin_type": 0,
     },
     {
       "acount_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
-      "coin_type": 0,
     },
   ]
 }
@@ -1196,9 +1194,9 @@ BODY:
   "code": "00000000",
   "message": "Get Fee",
   "payload": {
-      "slow": 100,
-      "standard": 100,
-      "fast": 100,
+      "slow": "100",
+      "standard": "100",
+      "fast": "100",
   }
 }
 ```
