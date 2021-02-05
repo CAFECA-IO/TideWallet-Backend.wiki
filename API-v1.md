@@ -1137,6 +1137,8 @@ BODY:
       "amount": "0.00003650",
       "script": "xxxxxxxxxxxxx...xxxxx",
       "timestamp": 1577122889,
+      "chain_index": 0,
+      "key_index": 0
     },
     {
       "txid": "xxxxxxxxxxxxx...xxxxx",
@@ -1145,6 +1147,8 @@ BODY:
       "amount": "0.00003650",
       "script": "xxxxxxxxxxxxx...xxxxx",
       "timestamp": 1577122889,
+      "chain_index": 0,
+      "key_index": 0
     }
   ]
 }
