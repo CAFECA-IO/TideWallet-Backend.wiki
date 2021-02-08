@@ -868,6 +868,8 @@ BODY:
       "number_of_external_key": 0,
       "number_of_internal_key": 0,
       "balance": "1000",
+      "symbol": "BTC",
+      "icon": "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@9ab8d6934b83a4aa8ae5e8711609a70ca0ab1b2b/32/icon/btc.png",
       "tokens": [
         {
           "token_id": "5c0009411e24e600214f0eb1",
