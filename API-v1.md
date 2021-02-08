@@ -22,6 +22,7 @@
 20. [Get Gas Limit](#20-get-gas-limit)
 21. [Get Nonce](#21-get-nonce)
 22. [Publish Transaction](#22-publish-transaction)
+23. [List Fiat Currency Rate](#23-list-fiat-currency-rate)
 
 ### 統一 Response 格式
 
@@ -1335,4 +1336,68 @@ BODY:
 
 - 04000003 hex is require
 
+### 23. List Fiat Currency Rate
 
+```
+PATH: GET /api/v1/fiats/rate
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "List Fiat Currency Rate",
+  "payload": [
+    {
+      "currency_id": "5b1ea92e584bf50020130615",
+      "name": "USD",
+      "rate": "1"
+    },
+    {
+      "currency_id": "5b1ea92e584bf50020130613",
+      "name": "CNY",
+      "rate": "0.14"
+    },
+    {
+      "currency_id": "5b1ea92e584bf50020130ced",
+      "name": "TWD",
+      "rate": "0.03"
+    },
+    {
+      "currency_id": "5b1ea92e584bf500201307c3",
+      "name": "HKD",
+      "rate": "0.14"
+    },
+    {
+      "currency_id": "5b1ea92e584bf5002013061b",
+      "name": "JPY",
+      "rate": "0.01"
+    },
+  ]
+}
+```
