@@ -801,20 +801,20 @@ BODY:
   "message": "Get Account List",
   "payload": [
     {
-      "acount_id": "xxxxxxxx",
+      "account_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
       "AccessTokenRenew"
     },
     {
-      "acount_id": "xxxxxxxx",
+      "account_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
     },
     {
-      "acount_id": "xxxxxxxx",
+      "account_id": "xxxxxxxx",
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
