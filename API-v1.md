@@ -754,7 +754,6 @@ BODY:
   "code": "00000000",
   "message": "Account Token Regist",
   "payload": {
-    "token_account_id": "xxxxxxxxxxxxx...xxxxx"
   }
 }
 ```
