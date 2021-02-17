@@ -805,6 +805,7 @@ BODY:
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
       "account_index": "0",
+      "network_id": 0,
     },
     {
       "account_id": "xxxxxxxx",
@@ -812,6 +813,7 @@ BODY:
       "currency_id": "5b1ea92e584bf50020130615",
       "balance": "1000",
       "account_index": "0",
+      "network_id": 0,
     },
   ]
 }
