@@ -1024,6 +1024,7 @@ BODY:
   "message": "List Transactions",
   "payload": [
     {
+      "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
       "status": "success",
       "amount": "0.00003650",
       "symbol": "BTC",  // "unit"
@@ -1076,6 +1077,7 @@ BODY:
   "code": "00000000",
   "message": "Get Transaction Detail",
   "payload": {
+    "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
     "status": "success",
     "confirmations": 8,
     "amount": "0.00003650",
