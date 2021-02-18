@@ -853,8 +853,7 @@ BODY:
   "success": true,
   "code": "00000000",
   "message": "Get Account Detail",
-  "payload": [
-    {
+  "payload": {
       "blockchain_id": "80000000",
       "currency_id": "5b1ea92e584bf50020130615",
       "purpose": 44,
@@ -892,7 +891,6 @@ BODY:
         }
       ]
     }
-  ]
 }
 ```
 
