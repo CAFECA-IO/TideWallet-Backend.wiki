@@ -1248,7 +1248,7 @@ BODY:
 ### 21. Get Nonce
 
 ```
-PATH: GET /api/v1/blockchain/{blockchain_id}/nonce
+PATH: GET /api/v1/blockchain/{blockchain_id}/address/{address}/nonce
 ```
 
 #### Request Format
