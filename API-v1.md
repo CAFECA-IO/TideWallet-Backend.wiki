@@ -749,12 +749,13 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Account Token Regist",
-  "payload": {
-  }
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Account Token Regist",
+    "payload": {
+        "token_account_id": "7c04dd7f-8f00-4e05-b681-0b334a30ce0d"
+    }
 }
 ```
 
@@ -794,26 +795,28 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Get Account List",
-  "payload": [
-    {
-      "account_id": "xxxxxxxx",
-      "blockchain_id": "80000000",
-      "currency_id": "5b1ea92e584bf50020130615",
-      "balance": "1000",
-      "account_index": "0",
-    },
-    {
-      "account_id": "xxxxxxxx",
-      "blockchain_id": "80000000",
-      "currency_id": "5b1ea92e584bf50020130615",
-      "balance": "1000",
-      "account_index": "0",
-    },
-  ]
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Get Account List",
+    "payload": [
+        {
+            "account_id": "62d4a411-8915-4c31-879a-b00cbc2d07d2",
+            "blockchain_id": "80000000",
+            "network_id": 0,
+            "currency_id": "5b1ea92e584bf50020130612",
+            "balance": "0",
+            "account_index": "0"
+        },
+        {
+            "account_id": "925016db-727d-412f-a68f-81db8a8e05ea",
+            "blockchain_id": "80000060",
+            "network_id": 0,
+            "currency_id": "5b755dacd5dd99000b3d92b2",
+            "balance": "0",
+            "account_index": "0"
+        }
+    ]
 }
 ```
 
@@ -849,47 +852,48 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Get Account Detail",
-  "payload": {
-      "blockchain_id": "80000000",
-      "currency_id": "5b1ea92e584bf50020130615",
-      "purpose": 44,
-      "account_index": "0",
-      "curve_type": 0,
-      "number_of_external_key": 0,
-      "number_of_internal_key": 0,
-      "balance": "1000",
-      "symbol": "ETH",
-      "icon": "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@9ab8d6934b83a4aa8ae5e8711609a70ca0ab1b2b/32/icon/eth.png",
-      "tokens": [
-        {
-          "token_id": "5c0009411e24e600214f0eb1",
-          "blockchain_id": "80000060",
-          "name": "USD Coin",
-          "symbol": "USDC",
-          "type": 2,
-          "publish": true,
-          "decimals": 2,
-          "total_supply": "5,767,712,364", 
-          "contract": "0x123456789...",
-          "balance": "1000"
-        },
-        {
-          "token_id": "5b1ea92e584bf50020130b28",
-          "blockchain_id": "80000060",
-          "name": "Dai",
-          "symbol": "DAI",
-          "type": 2,
-          "publish": true,
-          "decimals": 2,
-          "total_supply": "1,619,686,135", 
-          "contract": "0x123456789...",
-          "balance": "1000"
-        }
-      ]
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Get Account List",
+    "payload": {
+        "blockchain_id": "80000060",
+        "currency_id": "5b755dacd5dd99000b3d92b2",
+        "account_id": "925016db-727d-412f-a68f-81db8a8e05ea",
+        "purpose": 44,
+        "account_index": "0",
+        "curve_type": 0,
+        "balance": "0",
+        "symbol": "ETH",
+        "icon": "https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@9ab8d6934b83a4aa8ae5e8711609a70ca0ab1b2b/32/icon/eth.png",
+        "tokens": [
+            {
+                "account_token_id": "488c3047-ced5-4049-9967-8ececb41ced1",
+                "token_id": "5b1ea92e584bf50020130617",
+                "blockchain_id": "80000060",
+                "name": "Tether",
+                "symbol": "USDT",
+                "type": 2,
+                "publish": true,
+                "decimals": 2,
+                "total_supply": "26,310,299,179",
+                "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+                "balance": "0"
+            },
+            {
+                "account_token_id": "7c04dd7f-8f00-4e05-b681-0b334a30ce0d",
+                "token_id": "5c00093e1e24e600214f0837",
+                "blockchain_id": "80000060",
+                "name": "Wrapped Bitcoin",
+                "symbol": "WBTC",
+                "type": 2,
+                "publish": true,
+                "decimals": 2,
+                "total_supply": "115,721",
+                "contract": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                "balance": "0"
+            }
+        ]
     }
 }
 ```
@@ -930,14 +934,14 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Get Receive Address",
-  "payload": {
-    "address": "xxxxxxxxxxxxx...xxxxx",
-    "key_index": 0
-  }
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Get Receive Address",
+    "payload": {
+        "address": "0x253c7e53c775c76cb743c3b23579f840280085e6",
+        "key_index": 0
+    }
 }
 ```
 
@@ -1016,25 +1020,26 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "List Transactions",
-  "payload": [
-    {
-      "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
-      "status": "success",
-      "amount": "0.00003650",
-      "symbol": "BTC",  // "unit"
-      "direction": "send",
-      "confirmations": 8,
-      "timestamp": 1577122889,
-      "source_addresses": ["xxxxxxxxxxxxx...xxxxx"],
-      "destination_addresses": ["xxxxxxxxxxxxx...xxxxx"],
-      "fee": "0.00035006946653",
-    },
-    ...
-  ]
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "List Transactions",
+    "payload": [
+        {
+            "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+            "status": "success",
+            "amount": "0.00986735",
+            "symbol": "BTC",
+            "direction": "send",
+            "confirmations": 1944,
+            "timestamp": 1612510071,
+            "source_addresses": "[1wHoLpp5SGxLhQtmecBWJKS7wMKpFtTdM,1HFe8Eezn8x8rRLzujwDw6FF86RowGxRgz,1wHoLpp5SGxLhQtmecBWJKS7wMKpFtTdM]",
+            "destination_addresses": "1Jy1L1XyFXDUnXU78yTzHbr4BUPVedyEMW",
+            "fee": "0.00012548",
+            "gas_price": null,
+            "gas_used": null
+        }
+    ]
 }
 ```
 
@@ -1070,23 +1075,25 @@ BODY:
 
 ```json
 {
-  "powerby": "TideWallet API v1.0.0",
-  "success": true,
-  "code": "00000000",
-  "message": "Get Transaction Detail",
-  "payload": {
-    "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
-    "status": "success",
-    "confirmations": 8,
-    "amount": "0.00003650",
-    "blockchain_id": "80000000",
-    "symbol": "BTC",
-    "direction": "send",
-    "timestamp": 1577122889,
-    "source_addresses": "xxxxxxxxxxxxx...xxxxx",
-    "destination_addresses": "xxxxxxxxxxxxx...xxxxx",
-    "fee": "0.00035006946653"
-  }
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Get Transaction Detail",
+    "payload": {
+        "txid": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+        "status": "failed",
+        "confirmations": 1944,
+        "amount": "0.00986735",
+        "blockchain_id": "80000000",
+        "symbol": "BTC",
+        "direction": "receive",
+        "timestamp": 1612510071,
+        "source_addresses": "[1wHoLpp5SGxLhQtmecBWJKS7wMKpFtTdM,1HFe8Eezn8x8rRLzujwDw6FF86RowGxRgz,1wHoLpp5SGxLhQtmecBWJKS7wMKpFtTdM]",
+        "destination_addresses": "1Jy1L1XyFXDUnXU78yTzHbr4BUPVedyEMW",
+        "fee": "0.00012548",
+        "gas_price": null,
+        "gas_used": null
+    }
 }
 ```
 
