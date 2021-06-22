@@ -151,12 +151,20 @@ BODY:
   "code": "00000000",
   "message": "Get Blockchain Detail",
   "payload": {
-    "blockchain_id": "80000000",
-    "name": "Bitcoin",
+    "blockchain_id": "80000CFC",
+    "name": "CAFECA",
     "coin_type": 0,
     "network_id": 0,
     "publish": true,
-    "description": "....."
+    "description": "CAFECA description",
+    "block": 0,
+    "start_block": 27000,
+    "bip32_public": 0,
+    "bip32_private": 0,
+    "pubKeyHash": 0,
+    "scriptHash": 0,
+    "wif": 0,
+    "avg_fee": "0"
   }
 }
 ```
@@ -326,15 +334,19 @@ BODY:
   "code": "00000000",
   "message": "Get Currency Detail",
   "payload": {
-    "currency_id": "5b755dacd5dd99000b3d92b2",
-    "name": "Ethereum",
-    "symbol": "ETH",
-    "type": 1,
-    "description": ".....",
+    "currency_id": "5b1ea92e584bf50020130615",
+    "blockchain_id": null,
+    "name": "US Dollar",
+    "symbol": "USD",
+    "type": 0,
+    "description": "USD description",
     "publish": true,
-    "decimals": 18,
-    "exchange_rate": "0.28",
-    "icon": "xxxxxxxxxxxxx"
+    "address": null,
+    "decimals": 2,
+    "total_supply": null,
+    "exchange_rate": "1",
+    "contract": null,
+    "icon": null
   }
 }
 ```
@@ -563,7 +575,7 @@ BODY:
 - 02000000 user occupation
 
 
-### 8. Token Login
+### 8. Token Login(尚未實作
 
 ```
 PATH: POST /api/v1/token
@@ -1403,5 +1415,143 @@ BODY:
       "rate": "0.01"
     },
   ]
+}
+```
+
+### 24. List Crypto Currency Rate
+
+```
+PATH: GET /api/v1/crypto/rate
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "List Fiat Currency Rate",
+  "payload": [
+    {
+      "currency_id": "5b1ea92e584bf50020130612",
+      "name": "BTC",
+      "rate": "46.54022018000002"
+    }
+  ]
+}
+```
+
+### 25. Get Token Info
+
+```
+PATH: GET /api/v1/blockchain/:blockchain_id/contract/:contract?blockchain_id={blockchain_id}&contract={contract}
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API 1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Get Token Info",
+  "payload": {
+    "symbol": "WETH",
+    "name": "Wrapped Ether",
+    "contract": "0xc778417e063141139fce010982780140aa0cd5ab",
+    "total_supply": "43842878851195836402931",
+    "description": null,
+    "imageUrl": "https://service.tidewallet.io/icon/ERC20.png"
+  }
+}
+```
+
+### 26. Apple/Android ID To UserID
+
+```
+PATH: GET /api/v1/user/id
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```
+{
+  "id": "test1"
+}
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+  "powerby": "TideWallet API 1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "User App ID",
+  "payload": {
+    "user_id": "d4b3837b5f5e9657aa786e13",
+    "user_secret": "a739312534b190cb6dee50f4"
+  }
 }
 ```
