@@ -23,6 +23,10 @@
 21. [Get Nonce](#21-get-nonce)
 22. [Publish Transaction](#22-publish-transaction)
 23. [List Fiat Currency Rate](#23-list-fiat-currency-rate)
+24. [List Crypto Currency Rate](#24-list-crypto-currency-rate)
+25. [Get Token Info](#25-get-token-info)
+26. [Apple/Android ID To UserID](#26-appleandroid-id-to-userid)
+
 
 ### 統一 Response 格式
 
