@@ -1,5 +1,5 @@
 ## API List
-
+### app
 1. [List Supported Blockchains](#1-list-supported-blockchains)
 2. [Get Blockchains Detail](#2-get-blockchains-detail)
 3. [List Supported Currencies](#3-list-supported-currencies)
@@ -27,6 +27,8 @@
 25. [Get Token Info](#25-get-token-info)
 26. [Apple/Android ID To UserID](#26-appleandroid-id-to-userid)
 
+### system
+2. [Get Bridge Receive Address](#2-Get-Bridge-Receive-Address)
 
 ### 統一 Response 格式
 
@@ -1557,5 +1559,48 @@ BODY:
     "user_id": "d4b3837b5f5e9657aa786e13",
     "user_secret": "a739312534b190cb6dee50f4"
   }
+}
+```
+
+### 2. Get Bridge Receive Address
+
+```
+PATH: GET /api/v1/system/bridge/address/:account_id/receive
+```
+
+#### Request Format
+
+HEADERS:
+
+```
+token: {token}
+```
+
+BODY:
+
+```
+(empty)
+```
+
+#### Response Format
+
+HEADERS:
+
+```
+(none)
+```
+
+BODY:
+
+```json
+{
+    "powerby": "TideWallet API 1.0.0",
+    "success": true,
+    "code": "00000000",
+    "message": "Get Receive Address",
+    "payload": {
+        "address": "tb1qqsj8enwmhrzz9vwx34fhvm4nnhelh56qafp38k",
+        "key_index": 5
+    }
 }
 ```
